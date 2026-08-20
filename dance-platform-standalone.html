@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="pt" id="htmlRoot" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dance Pro • Plataforma de Coreografia & Dança</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            amber: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-zinc-50 dark:bg-black text-zinc-900 dark:text-zinc-100 font-sans min-h-screen flex flex-col justify-between transition-colors duration-200">
+
+  <!-- Navegação Superior -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-zinc-950/90 backdrop-blur border-b border-zinc-200 dark:border-zinc-800 px-6 py-4 flex justify-between items-center transition-colors">
+    <div onclick="navigate('home')" class="flex items-center gap-2 cursor-pointer select-none">
+      <span class="text-2xl">✨</span>
+      <span class="text-xl font-extrabold tracking-wider bg-gradient-to-r from-amber-500 to-amber-300 bg-clip-text text-transparent">
+        DANCE PRO
+      </span>
+    </div>
+
+    <!-- Menus de Navegação -->
+    <nav class="hidden lg:flex items-center gap-2">
+      <button onclick="navigate('home')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition bg-amber-500 text-black" data-page="home">Início</button>
+      <button onclick="navigate('portfolio')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900" data-page="portfolio">Portfólio de Vídeos</button>
+      <button onclick="navigate('services')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900" data-page="services">Serviços & Preços</button>
+      <button onclick="navigate('quote')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900" data-page="quote">Pedir Orçamento</button>
+      <button onclick="navigate('partner-register')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900" data-page="partner-register">⭐ Para Coreógrafos</button>
+    </nav>
+
+    <!-- Botões de Ação -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Alternador Tema Claro / Escuro -->
+      <button onclick="toggleTheme()" id="themeBtn" class="p-2 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 text-xs font-bold transition">
+        ☀️ Modo Claro
+      </button>
+
+      <!-- Autenticação do Utilizador -->
+      <div id="userBadge" class="hidden items-center gap-2">
+        <span id="userName" class="text-xs font-bold px-2.5 py-1 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900">👤 Utilizador</span>
+        <button onclick="handleLogout()" class="text-xs text-red-500 font-bold hover:underline">Sair</button>
+      </div>
+      <button id="loginNavBtn" onclick="navigate('auth')" class="text-xs px-3 py-1.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 font-bold transition">
+        Entrar / Registar
+      </button>
+
+      <!-- Botão Admin -->
+      <button onclick="navigate('admin')" class="text-xs px-3 py-1.5 bg-amber-500 text-black font-extrabold rounded-xl transition shadow-md">
+        ⚙️ Admin
+      </button>
+    </div>
+  </header>
+
+  <!-- Conteúdo das Páginas Isoladas -->
+  <main class="flex-grow">
+    
+    <!-- PÁGINA 1: INÍCIO (HOME) -->
+    <div id="page-home" class="page-view">
+      <section class="py-24 md:py-36 px-6 text-center bg-gradient-to-b from-amber-50 via-white to-zinc-100 dark:from-zinc-950 dark:via-zinc-900 dark:to-black transition-colors">
+        <div class="max-w-4xl mx-auto">
+          <span class="inline-block px-4 py-1.5 bg-amber-500/10 border border-amber-500/30 text-amber-500 text-xs font-bold rounded-full uppercase tracking-wider mb-6">
+            Plataforma de Coreografia & Dança
+          </span>
+          <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
+            Transforme o seu evento num <span className="text-amber-500">espetáculo inesquecível</span>.
+          </h1>
+          <p class="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg mt-6 max-w-2xl mx-auto">
+            Serviços de coreografia e apresentações personalizadas para casamentos, galas empresariais, videoclipes e festas de aniversário.
+          </p>
+
+          <div class="mt-10 flex flex-wrap justify-center gap-4">
+            <button onclick="navigate('portfolio')" class="px-8 py-4 bg-amber-500 hover:bg-amber-400 text-black font-extrabold rounded-2xl transition shadow-xl shadow-amber-500/20 text-sm flex items-center gap-2">
+              <span>🎬</span> Ver Obras & Vídeos
+            </button>
+            <button onclick="navigate('services')" class="px-8 py-4 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white border border-zinc-300 dark:border-zinc-700 font-bold rounded-2xl transition shadow-sm text-sm flex items-center gap-2">
+              <span>💰</span> Tabela de Preços
+            </button>
+            <button onclick="navigate('quote')" class="px-8 py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold rounded-2xl transition shadow-lg text-sm flex items-center gap-2">
+              <span>💬</span> Pedir Orçamento
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-16 px-6 md:px-12 border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+          <div class="p-8 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50">
+            <div class="text-4xl mb-4">💍</div>
+            <h3 class="text-lg font-bold">Casamentos & Noivos</h3>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-2">Valsas exclusivas e coreografias de entrada para noivos e padrinhos.</p>
+            <button onclick="navigate('services')" class="mt-4 text-xs font-bold text-amber-500 hover:underline">Ver pacotes →</button>
+          </div>
+          <div class="p-8 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50">
+            <div class="text-4xl mb-4">🎭</div>
+            <h3 class="text-lg font-bold">Galas & Corporativo</h3>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-2">Apresentações temáticas de alto impacto para eventos empresariais.</p>
+            <button onclick="navigate('portfolio')" class="mt-4 text-xs font-bold text-amber-500 hover:underline">Ver vídeos →</button>
+          </div>
+          <div class="p-8 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50">
+            <div class="text-4xl mb-4">⭐</div>
+            <h3 class="text-lg font-bold">É Coreógrafo ou Dançarino?</h3>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-2">Anuncie os seus serviços e receba solicitações mensais na plataforma.</p>
+            <button onclick="navigate('partner-register')" class="mt-4 text-xs font-bold text-amber-500 hover:underline">Tornar-se Parceiro →</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PÁGINA 2: PORTFÓLIO DE VÍDEOS -->
+    <div id="page-portfolio" class="page-view hidden py-12 px-6 md:px-12">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-10 pb-6 border-b border-zinc-200 dark:border-zinc-800">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-amber-500 bg-amber-500/10 px-3 py-1 rounded-full">Galeria de Obras</span>
+            <h1 class="text-3xl md:text-4xl font-extrabold mt-2">Portfólio de Apresentações</h1>
+            <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">Assista aos trabalhos realizados em eventos anteriores</p>
+          </div>
+          <button onclick="navigate('quote')" class="px-6 py-3 bg-amber-500 hover:bg-amber-400 text-black font-extrabold rounded-2xl text-xs sm:text-sm shadow-md">
+            Quero Uma Coreografia Semelhante
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="videosGrid">
+          <!-- Card 1 -->
+          <div class="bg-white dark:bg-zinc-800 rounded-3xl overflow-hidden shadow-lg border border-zinc-200 dark:border-zinc-700/60 transition cursor-pointer hover:scale-[1.02]" onclick="openVideoModal('Abertura de Baile de Gala', 'https://www.youtube.com/embed/dQw4w9WgXcQ', 'Coreografia moderna sincronizada para evento empresarial.')">
+            <div class="relative aspect-video bg-zinc-950">
+              <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=600" alt="Gala" class="w-full h-full object-cover opacity-85" />
+              <div class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/10 transition">
+                <div class="w-12 h-12 bg-amber-500 rounded-full flex items-center justify-center text-black font-bold shadow-xl">▶</div>
+              </div>
+            </div>
+            <div class="p-5">
+              <span class="text-[10px] font-extrabold text-amber-500 uppercase tracking-wider">Gala / Corporativo</span>
+              <h3 class="text-base font-bold mt-1">Abertura de Baile de Gala</h3>
+              <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1.5">Coreografia moderna sincronizada com figurinos temáticos.</p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-white dark:bg-zinc-800 rounded-3xl overflow-hidden shadow-lg border border-zinc-200 dark:border-zinc-700/60 transition cursor-pointer hover:scale-[1.02]" onclick="openVideoModal('Valsa Nupcial dos Noivos', 'https://www.youtube.com/embed/dQw4w9WgXcQ', 'Valsa personalizada combinada com ritmo contemporâneo.')">
+            <div class="relative aspect-video bg-zinc-950">
+              <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600" alt="Casamento" class="w-full h-full object-cover opacity-85" />
+              <div class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/10 transition">
+                <div class="w-12 h-12 bg-amber-500 rounded-full flex items-center justify-center text-black font-bold shadow-xl">▶</div>
+              </div>
+            </div>
+            <div class="p-5">
+              <span class="text-[10px] font-extrabold text-amber-500 uppercase tracking-wider">Casamentos</span>
+              <h3 class="text-base font-bold mt-1">Valsa Nupcial dos Noivos</h3>
+              <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1.5">Entrada clássica seguida de transição para ritmos contemporâneos.</p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-white dark:bg-zinc-800 rounded-3xl overflow-hidden shadow-lg border border-zinc-200 dark:border-zinc-700/60 transition cursor-pointer hover:scale-[1.02]" onclick="openVideoModal('Show Urbano & Hip-Hop', 'https://www.youtube.com/embed/dQw4w9WgXcQ', 'Apresentação de alta energia para aniversários e festivais.')">
+            <div class="relative aspect-video bg-zinc-950">
+              <img src="https://images.unsplash.com/photo-1535525153412-5a42439a210d?w=600" alt="Urbano" class="w-full h-full object-cover opacity-85" />
+              <div class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/10 transition">
+                <div class="w-12 h-12 bg-amber-500 rounded-full flex items-center justify-center text-black font-bold shadow-xl">▶</div>
+              </div>
+            </div>
+            <div class="p-5">
+              <span class="text-[10px] font-extrabold text-amber-500 uppercase tracking-wider">Festas & Aniversários</span>
+              <h3 class="text-base font-bold mt-1">Show Urbano & Hip-Hop</h3>
+              <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1.5">Apresentação dinâmica para aniversários e videoclipes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PÁGINA 3: SERVIÇOS & PREÇOS -->
+    <div id="page-services" class="page-view hidden py-12 px-6 md:px-12">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="text-xs uppercase font-extrabold tracking-widest text-amber-500 bg-amber-500/10 px-3 py-1 rounded-full">Serviços & Pacotes</span>
+          <h1 class="text-3xl md:text-4xl font-extrabold mt-2">Tabela de Preços & Planos</h1>
+          <p class="text-zinc-600 dark:text-zinc-400 mt-2 text-sm max-w-xl mx-auto">Escolha o pacote ideal para o seu evento ou inicie um diálogo para um plano à medida</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Pacote 1 -->
+          <div class="rounded-3xl p-8 flex flex-col justify-between border bg-zinc-900 border-amber-500 text-white shadow-2xl shadow-amber-500/10">
+            <div>
+              <span class="inline-block px-3 py-1 bg-amber-500 text-black text-[11px] font-extrabold rounded-full uppercase tracking-wider mb-4">Mais Solicitado</span>
+              <h3 class="text-xl font-bold">Pacote Noivos & Casamento</h3>
+              <p class="text-xs text-zinc-400 mt-1">Valsa personalizada e coreografia de entrada</p>
+              <div class="my-6">
+                <span class="text-2xl md:text-3xl font-extrabold text-amber-400">A partir de 15.000 MZN</span>
+              </div>
+              <ul class="space-y-3 mb-8 text-xs text-zinc-300">
+                <li class="flex items-start"><span class="text-amber-400 mr-2 font-bold">✓</span> Até 6 sessões de ensaio personalizadas</li>
+                <li class="flex items-start"><span class="text-amber-400 mr-2 font-bold">✓</span> Criação de coreografia sob medida (mix de músicas)</li>
+                <li class="flex items-start"><span class="text-amber-400 mr-2 font-bold">✓</span> Apoio e assessoria presencial no dia do evento</li>
+                <li class="flex items-start"><span class="text-amber-400 mr-2 font-bold">✓</span> Vídeo tutorial para praticar em casa</li>
+              </ul>
+            </div>
+            <button onclick="selectPackageAndGo('Casamento')" class="w-full py-3.5 bg-amber-500 hover:bg-amber-400 text-black rounded-2xl font-extrabold text-xs transition shadow-md">
+              Escolher Este Pacote & Dialogar
+            </button>
+          </div>
+
+          <!-- Pacote 2 -->
+          <div class="rounded-3xl p-8 flex flex-col justify-between border bg-white dark:bg-zinc-900/60 border-zinc-200 dark:border-zinc-800 shadow-lg">
+            <div>
+              <h3 class="text-xl font-bold">Apresentação de Abertura / Gala</h3>
+              <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Show de dança com bailarinos profissionais</p>
+              <div class="my-6">
+                <span class="text-2xl md:text-3xl font-extrabold text-amber-500">A partir de 25.000 MZN</span>
+              </div>
+              <ul class="space-y-3 mb-8 text-xs text-zinc-700 dark:text-zinc-300">
+                <li class="flex items-start"><span class="text-amber-500 mr-2 font-bold">✓</span> Grupo de 4 a 8 bailarinos profissionais</li>
+                <li class="flex items-start"><span class="text-amber-500 mr-2 font-bold">✓</span> Figurino temático e alinhado ao evento</li>
+                <li class="flex items-start"><span class="text-amber-500 mr-2 font-bold">✓</span> Coreografia de alto impacto (3 a 7 minutos)</li>
+                <li class="flex items-start"><span class="text-amber-500 mr-2 font-bold">✓</span> Adaptação ao palco e iluminação</li>
+              </ul>
+            </div>
+            <button onclick="selectPackageAndGo('Gala / Corporativo')" class="w-full py-3.5 bg-zinc-900 dark:bg-zinc-800 hover:bg-zinc-800 text-white rounded-2xl font-extrabold text-xs transition shadow-md">
+              Escolher Este Pacote & Dialogar
+            </button>
+          </div>
+
+          <!-- Pacote 3 -->
+          <div class="rounded-3xl p-8 flex flex-col justify-between border bg-white dark:bg-zinc-900/60 border-zinc-200 dark:border-zinc-800 shadow-lg">
+            <div>
+              <h3 class="text-xl font-bold">Coreografia Personalizada & Flashmob</h3>
+              <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Para aniversários, videoclipes e marcas</p>
+              <div class="my-6">
+                <span class="text-2xl md:text-3xl font-extrabold text-amber-500">Sob Consulta</span>
+              </div>
+              <ul class="space-y-3 mb-8 text-xs text-zinc-700 dark:text-zinc-300">
+                <li class="flex items-start"><span class="text-amber-500 mr-2 font-bold">✓</span> Ensaio com padrinhos, amigos ou equipa</li>
+                <li class="flex items-start"><span class="text-amber-500 mr-2 font-bold">✓</span> Conceito criativo e direção de movimento</li>
+                <li class="flex items-start"><span class="text-amber-500 mr-2 font-bold">✓</span> Horários flexíveis de ensaio</li>
+                <li class="flex items-start"><span class="text-amber-500 mr-2 font-bold">✓</span> Suporte direto por WhatsApp com o coreógrafo</li>
+              </ul>
+            </div>
+            <button onclick="selectPackageAndGo('Personalizado')" class="w-full py-3.5 bg-zinc-900 dark:bg-zinc-800 hover:bg-zinc-800 text-white rounded-2xl font-extrabold text-xs transition shadow-md">
+              Escolher Este Pacote & Dialogar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PÁGINA 4: PEDIR ORÇAMENTO & DIÁLOGO -->
+    <div id="page-quote" class="page-view hidden py-12 px-6 md:px-12">
+      <div class="max-w-4xl mx-auto bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-8 md:p-12 shadow-2xl">
+        <div class="text-center mb-8">
+          <span class="text-xs uppercase font-extrabold tracking-widest text-amber-500 bg-amber-500/10 px-3 py-1 rounded-full">Diálogo & Contratação</span>
+          <h1 class="text-3xl font-extrabold tracking-tight mt-2">Solicitar Orçamento & Dialogar</h1>
+          <p class="text-zinc-600 dark:text-zinc-400 mt-2 text-sm">O administrador receberá o pedido no sistema, via WhatsApp (+258 878761989) e Email (caltonraimundovilanculo@gmail.com).</p>
+        </div>
+
+        <div id="successMsg" class="hidden text-center py-8 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6">
+          <span class="text-4xl">🎉</span>
+          <h3 class="text-2xl font-bold text-amber-500 mt-3">Mensagem Registada com Sucesso!</h3>
+          <p class="text-zinc-700 dark:text-zinc-300 mt-2 text-sm">O pedido foi gravado. Pode também abrir a conversa diretamente agora:</p>
+          <div class="mt-6 flex flex-col sm:flex-row justify-center gap-3">
+            <button onclick="dialogViaWhatsApp()" class="px-6 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg">
+              <span>💬</span> Enviar via WhatsApp (+258 878761989)
+            </button>
+            <button onclick="dialogViaEmail()" class="px-6 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-extrabold rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg">
+              <span>📧</span> Notificar por Email
+            </button>
+            <button onclick="resetQuoteForm()" class="px-5 py-3.5 bg-zinc-200 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-300 rounded-2xl text-xs sm:text-sm font-semibold">
+              Novo Pedido
+            </button>
+          </div>
+        </div>
+
+        <form id="quoteForm" onsubmit="handleQuoteSubmit(event)" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider mb-2 opacity-80">Nome do Responsável</label>
+              <input type="text" id="qName" required placeholder="Ex: Carlos Mário" class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 rounded-2xl text-sm focus:outline-none focus:border-amber-500">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider mb-2 opacity-80">Contacto WhatsApp / Telefone</label>
+              <input type="tel" id="qPhone" required placeholder="+258 84 123 4567" class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 rounded-2xl text-sm focus:outline-none focus:border-amber-500">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider mb-2 opacity-80">Email de Contacto</label>
+              <input type="email" id="qEmail" required placeholder="cliente@exemplo.com" class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 rounded-2xl text-sm focus:outline-none focus:border-amber-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider mb-2 opacity-80">Tipo de Evento</label>
+              <select id="qEventType" class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 rounded-2xl text-sm focus:outline-none focus:border-amber-500">
+                <option value="Casamento">Casamento (Noivos / Padrinhos)</option>
+                <option value="Gala / Corporativo">Gala / Evento Corporativo</option>
+                <option value="Festa & Aniversário">Festa & Aniversário</option>
+                <option value="Videoclipe / Produção">Videoclipe / Produção Musical</option>
+                <option value="Personalizado">Outra Coreografia Personalizada</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider mb-2 opacity-80">Data Prevista do Evento</label>
+              <input type="date" id="qEventDate" required class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 rounded-2xl text-sm focus:outline-none focus:border-amber-500">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider mb-2 opacity-80">Localização / Cidade</label>
+              <input type="text" id="qLocation" required placeholder="Ex: Inhambane, Maputo, etc." class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 rounded-2xl text-sm focus:outline-none focus:border-amber-500">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-2 opacity-80">Detalhes da Ideia / Coreografia</label>
+            <textarea id="qMessage" rows="4" placeholder="Indique estilos musicais pretendidos, número de dançarinos ou dúvidas..." class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 rounded-2xl text-sm focus:outline-none focus:border-amber-500"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-4 bg-amber-500 hover:bg-amber-400 text-black font-extrabold rounded-2xl transition shadow-xl shadow-amber-500/20 text-sm tracking-wide">
+            Submeter Pedido & Notificar Administrador
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- PÁGINA 5: AUTENTICAÇÃO (LOGIN / REGISTO) -->
+    <div id="page-auth" class="page-view hidden py-16 px-6">
+      <div class="w-full max-w-md mx-auto bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-8 shadow-2xl">
+        <div class="text-center mb-8">
+          <div class="text-4xl mb-2">🩰</div>
+          <h1 id="authHeadTitle" class="text-2xl font-extrabold">Iniciar Sessão</h1>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Aceda à sua conta para gerir os seus pedidos</p>
+        </div>
+
+        <div class="flex rounded-2xl p-1 mb-6 border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-950">
+          <button type="button" onclick="setAuthMode(false)" id="tabLogin" class="flex-1 py-2.5 rounded-xl text-xs font-bold transition bg-amber-500 text-black shadow-md">Iniciar Sessão</button>
+          <button type="button" onclick="setAuthMode(true)" id="tabRegister" class="flex-1 py-2.5 rounded-xl text-xs font-bold transition text-zinc-600 dark:text-zinc-400">Criar Conta</button>
+        </div>
+
+        <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+          <div id="authNameField" class="hidden">
+            <label class="block text-xs font-bold uppercase mb-1">Nome Completo</label>
+            <input type="text" id="authName" placeholder="Carlos Mário" class="w-full px-4 py-3 text-sm rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 focus:outline-none focus:border-amber-500">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Email</label>
+            <input type="email" id="authEmail" required placeholder="seuemail@exemplo.com" class="w-full px-4 py-3 text-sm rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 focus:outline-none focus:border-amber-500">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Palavra-passe</label>
+            <input type="password" id="authPass" required placeholder="••••••••" class="w-full px-4 py-3 text-sm rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 focus:outline-none focus:border-amber-500">
+          </div>
+          <button type="submit" id="authBtn" class="w-full py-4 bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-sm rounded-2xl transition shadow-xl shadow-amber-500/20">
+            Entrar na Conta
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- PÁGINA 6: INSCRIÇÃO DE COREÓGRAFOS (TAXA + MENSALIDADE) -->
+    <div id="page-partner-register" class="page-view hidden py-12 px-6 md:px-12">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="text-xs uppercase font-extrabold tracking-widest text-amber-500 bg-amber-500/10 px-3 py-1 rounded-full">Programa de Parceiros & Coreógrafos</span>
+          <h1 class="text-3xl md:text-5xl font-extrabold mt-3">Anuncie os Seus Serviços de Dança</h1>
+          <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">
+            Junte-se à nossa plataforma para divulgar as suas coreografias, receber pedidos de clientes e aumentar os seus rendimentos.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+          <!-- Plano Mensal -->
+          <div class="rounded-3xl p-8 border border-amber-500 bg-zinc-900 text-white shadow-xl shadow-amber-500/10">
+            <h3 class="text-xl font-bold mb-2">Plano Mensal Padrão</h3>
+            <p class="text-xs text-zinc-400 mb-6">Flexibilidade para pagar mês a mês.</p>
+            <div class="space-y-3 text-sm mb-6">
+              <div class="flex justify-between pb-2 border-b border-zinc-700">
+                <span class="text-zinc-400">Taxa de Adesão (Inicial Única):</span>
+                <span class="font-bold text-amber-400">1.500 MZN</span>
+              </div>
+              <div class="flex justify-between pb-2 border-b border-zinc-700">
+                <span class="text-zinc-400">Mensalidade Recorrente:</span>
+                <span class="font-bold text-amber-400">750 MZN / mês</span>
+              </div>
+              <div class="flex justify-between font-bold text-base pt-2">
+                <span>Total no 1º Pagamento:</span>
+                <span class="text-amber-500">2.250 MZN</span>
+              </div>
+            </div>
+            <ul class="space-y-2 text-xs text-zinc-300">
+              <li>✓ Perfil profissional com portfólio de vídeos</li>
+              <li>✓ Receção direta de pedidos de orçamento</li>
+              <li>✓ Apoio e divulgação da plataforma</li>
+            </ul>
+          </div>
+
+          <!-- Plano Trimestral -->
+          <div class="rounded-3xl p-8 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 shadow-lg">
+            <span class="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-400 text-[10px] font-bold rounded-full uppercase">Mais Económico</span>
+            <h3 class="text-xl font-bold mt-2 mb-2">Plano Trimestral</h3>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-6">Pague a cada 3 meses com 20% de desconto na mensalidade.</p>
+            <div class="space-y-3 text-sm mb-6">
+              <div class="flex justify-between pb-2 border-b border-zinc-700">
+                <span class="text-zinc-400">Taxa de Adesão (Inicial Única):</span>
+                <span class="font-bold text-amber-400">1.500 MZN</span>
+              </div>
+              <div class="flex justify-between pb-2 border-b border-zinc-700">
+                <span class="text-zinc-400">Mensalidade (Equivalente):</span>
+                <span class="font-bold text-emerald-400">600 MZN / mês</span>
+              </div>
+              <div class="flex justify-between font-bold text-base pt-2">
+                <span>Total no 1º Pagamento:</span>
+                <span class="text-amber-500">3.300 MZN</span>
+              </div>
+            </div>
+            <ul class="space-y-2 text-xs text-zinc-700 dark:text-zinc-300">
+              <li>✓ Todos os benefícios do plano mensal</li>
+              <li>✓ Destaque prioritário no topo do portfólio</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Formulário -->
+        <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-8 md:p-12 shadow-2xl">
+          <h2 class="text-2xl font-extrabold mb-2">Inscrição de Coreógrafo Parceiro</h2>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-8">Preencha os dados profissionais para iniciar a ativação.</p>
+
+          <form onsubmit="handlePartnerSubmit(event)" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-xs font-bold uppercase mb-2">Nome do Coreógrafo / Grupo</label>
+                <input type="text" id="partName" required placeholder="Carlos Mário" class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 rounded-2xl text-sm focus:outline-none focus:border-amber-500">
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase mb-2">WhatsApp / Telefone</label>
+                <input type="tel" id="partPhone" required placeholder="+258 84 123 4567" class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 rounded-2xl text-sm focus:outline-none focus:border-amber-500">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div>
+                <label class="block text-xs font-bold uppercase mb-2">Email</label>
+                <input type="email" id="partEmail" required placeholder="seuemail@exemplo.com" class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 rounded-2xl text-sm focus:outline-none focus:border-amber-500">
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase mb-2">Cidade / Província</label>
+                <input type="text" id="partCity" required placeholder="Inhambane / Maputo" class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 rounded-2xl text-sm focus:outline-none focus:border-amber-500">
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase mb-2">Estilos de Dança</label>
+                <input type="text" id="partStyles" required placeholder="Valsa, Kizomba, Hip-Hop..." class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 rounded-2xl text-sm focus:outline-none focus:border-amber-500">
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-4 bg-amber-500 hover:bg-amber-400 text-black font-extrabold rounded-2xl transition shadow-xl shadow-amber-500/20 text-sm">
+              Submeter Inscrição & Confirmar Adesão
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- PÁGINA 7: PAINEL DO COREÓGRAFO PARCEIRO -->
+    <div id="page-partner-dashboard" class="page-view hidden py-12 px-6 md:px-12">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 pb-6 border-b border-zinc-200 dark:border-zinc-800">
+          <div>
+            <span class="text-xs font-bold text-amber-500 uppercase tracking-widest bg-amber-500/10 px-3 py-1 rounded-full">Área do Coreógrafo</span>
+            <h1 class="text-3xl font-extrabold mt-2">Painel do Parceiro</h1>
+            <p class="text-xs text-zinc-400">Subscrição Ativa • Mensalidade em Dia</p>
+          </div>
+          <button onclick="navigate('portfolio')" class="px-4 py-2 bg-amber-500 text-black text-xs font-bold rounded-xl">Ver Galeria Geral</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+          <div class="p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+            <span class="text-2xl">🎬</span>
+            <div class="text-2xl font-extrabold text-amber-500 mt-2">3</div>
+            <p class="text-xs text-zinc-400">Vídeos Publicados</p>
+          </div>
+          <div class="p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+            <span class="text-2xl">📩</span>
+            <div class="text-2xl font-extrabold text-emerald-500 mt-2">8</div>
+            <p class="text-xs text-zinc-400">Pedidos de Orçamento</p>
+          </div>
+          <div class="p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+            <span class="text-2xl">⭐</span>
+            <div class="text-2xl font-extrabold text-amber-500 mt-2">4.9 / 5.0</div>
+            <p class="text-xs text-zinc-400">Avaliação Média</p>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-8">
+          <h2 class="text-lg font-bold mb-4">Publicar Nova Coreografia</h2>
+          <form onsubmit="handlePartnerAddVideo(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="text" id="pvTitle" placeholder="Título da Obra" required class="px-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 rounded-2xl text-sm">
+            <select id="pvCat" class="px-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 rounded-2xl text-sm">
+              <option>Casamentos</option>
+              <option>Gala / Corporativo</option>
+              <option>Festas & Aniversários</option>
+            </select>
+            <input type="url" id="pvUrl" placeholder="Link YouTube (Embed)" required class="md:col-span-2 px-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 rounded-2xl text-sm">
+            <button type="submit" class="md:col-span-2 py-3.5 bg-amber-500 hover:bg-amber-400 text-black font-extrabold rounded-2xl text-xs">Publicar Obra</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- PÁGINA 8: PAINEL DO ADMINISTRADOR -->
+    <div id="page-admin" class="page-view hidden py-12 px-6 md:px-12">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 pb-6 border-b border-zinc-200 dark:border-zinc-800">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-amber-500 bg-amber-500/10 px-3 py-1 rounded-full">Backoffice</span>
+            <h1 class="text-3xl font-extrabold mt-2">Painel de Administração Geral</h1>
+            <p class="text-xs text-zinc-400">Admin: caltonraimundovilanculo@gmail.com | WhatsApp: +258 878761989</p>
+          </div>
+          <button onclick="navigate('home')" class="px-4 py-2 bg-zinc-200 dark:bg-zinc-800 text-xs font-bold rounded-xl">← Voltar ao Início</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Gestão de Pedidos -->
+          <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6">
+            <h2 class="text-base font-extrabold uppercase tracking-wider mb-4 text-amber-500">📋 Pedidos de Orçamento Recebidos</h2>
+            <div id="adminQuotesList" class="space-y-3 text-xs">
+              <p class="p-4 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-2xl text-zinc-500">Nenhum pedido novo ainda.</p>
+            </div>
+          </div>
+
+          <!-- Publicar Vídeo Admin -->
+          <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6">
+            <h2 class="text-base font-extrabold uppercase tracking-wider mb-4 text-amber-500">🎬 Publicar Novo Vídeo no Portfólio</h2>
+            <form onsubmit="handleAddVideoLocal(event)" class="space-y-4">
+              <input type="text" id="vTitle" placeholder="Título do Vídeo" required class="w-full px-4 py-2.5 text-xs bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 rounded-xl">
+              <select id="vCategory" class="w-full px-4 py-2.5 text-xs bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 rounded-xl">
+                <option value="Casamentos">Casamentos</option>
+                <option value="Gala / Corporativo">Gala / Corporativo</option>
+                <option value="Festas & Aniversários">Festas & Aniversários</option>
+                <option value="Workshops">Workshops</option>
+              </select>
+              <input type="url" id="vUrl" placeholder="Link Embed do YouTube" required class="w-full px-4 py-2.5 text-xs bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 rounded-xl">
+              <input type="url" id="vThumb" placeholder="URL da Capa" class="w-full px-4 py-2.5 text-xs bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 rounded-xl">
+              <textarea id="vDesc" placeholder="Descrição da apresentação..." class="w-full px-4 py-2.5 text-xs bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 rounded-xl" rows="2"></textarea>
+              <button type="submit" class="w-full py-3 bg-amber-500 hover:bg-amber-400 text-black font-extrabold rounded-xl text-xs">Publicar Vídeo</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Modal de Vídeo -->
+  <div id="videoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4">
+    <div class="bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-3xl max-w-3xl w-full p-5 relative shadow-2xl">
+      <button onclick="closeVideoModal()" class="absolute -top-3 -right-3 bg-amber-500 text-black rounded-full w-8 h-8 flex items-center justify-center font-bold shadow-lg">✕</button>
+      <div class="aspect-video w-full rounded-2xl overflow-hidden bg-black mb-4">
+        <iframe id="modalIframe" src="" class="w-full h-full" allowFullScreen></iframe>
+      </div>
+      <h3 id="modalTitle" class="text-xl font-bold"></h3>
+      <p id="modalDesc" class="text-xs text-zinc-500 dark:text-zinc-400 mt-1"></p>
+    </div>
+  </div>
+
+  <!-- Assistente Virtual Flutuante -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <div id="botBox" class="hidden w-[90vw] sm:w-96 rounded-3xl shadow-2xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 flex flex-col overflow-hidden mb-3" style="height: 460px;">
+      <div class="bg-gradient-to-r from-amber-500 to-amber-600 px-4 py-3 text-black flex justify-between items-center">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🤖</span>
+          <div>
+            <h3 class="font-extrabold text-sm leading-tight">Dance Pro Assistant</h3>
+            <span class="text-[10px] text-zinc-900 font-semibold flex items-center gap-1">
+              <span class="w-1.5 h-1.5 bg-emerald-800 rounded-full animate-pulse"></span> Online
+            </span>
+          </div>
+        </div>
+        <button onclick="toggleBot(false)" class="text-black font-bold text-lg">✕</button>
+      </div>
+
+      <div id="botMessages" class="flex-1 p-4 overflow-y-auto space-y-3 text-xs bg-zinc-50 dark:bg-zinc-950/50">
+        <div class="flex justify-start">
+          <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-tl-none bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 shadow-sm leading-relaxed">
+            Olá! Sou o assistente virtual da Dance Pro. Como posso ajudar com a sua coreografia ou evento hoje?
+          </div>
+        </div>
+      </div>
+
+      <div class="p-2 border-t border-zinc-200 dark:border-zinc-800 flex gap-1.5 overflow-x-auto text-[11px] bg-zinc-100 dark:bg-zinc-900">
+        <button onclick="sendBotMsg('Quais são os preços e pacotes?')" class="px-2.5 py-1 bg-amber-500/10 text-amber-500 border border-amber-500/30 rounded-full whitespace-nowrap">💰 Preços</button>
+        <button onclick="sendBotMsg('Como funciona para casamentos?')" class="px-2.5 py-1 bg-amber-500/10 text-amber-500 border border-amber-500/30 rounded-full whitespace-nowrap">💍 Casamentos</button>
+        <button onclick="window.open('https://wa.me/258878761989', '_blank')" class="px-2.5 py-1 bg-emerald-600 text-white rounded-full whitespace-nowrap">📲 WhatsApp</button>
+      </div>
+
+      <form onsubmit="handleBotSubmit(event)" class="p-3 border-t border-zinc-200 dark:border-zinc-800 flex gap-2 bg-white dark:bg-zinc-900">
+        <input type="text" id="botInput" placeholder="Escreva a sua dúvida..." class="flex-1 px-3 py-2 text-xs rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 focus:outline-none focus:border-amber-500">
+        <button type="submit" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-black font-bold rounded-xl text-xs">Enviar</button>
+      </form>
+    </div>
+
+    <button onclick="toggleBot()" class="bg-amber-500 hover:bg-amber-400 text-black font-extrabold px-5 py-3.5 rounded-full shadow-2xl flex items-center gap-2.5 transition transform hover:scale-105 border-2 border-amber-300">
+      <span class="text-xl">💬</span>
+      <span class="text-sm tracking-wide">Assistente Virtual</span>
+    </button>
+  </div>
+
+  <!-- Rodapé Global -->
+  <footer class="py-8 bg-white dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-900 text-center text-zinc-500 text-xs">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p>© 2026 Dance Pro • Coreografia & Dança • Contacto: +258 878761989 • caltonraimundovilanculo@gmail.com</p>
+      <div class="flex gap-4">
+        <button onclick="navigate('home')" class="hover:underline">Início</button>
+        <button onclick="navigate('portfolio')" class="hover:underline">Vídeos</button>
+        <button onclick="navigate('services')" class="hover:underline">Preços</button>
+        <button onclick="navigate('partner-register')" class="hover:underline">Seja um Parceiro</button>
+        <button onclick="navigate('admin')" class="hover:underline">Admin</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    const ADMIN_WA = '258878761989';
+    const ADMIN_EMAIL = 'caltonraimundovilanculo@gmail.com';
+    let localQuotes = [];
+    let isDark = true;
+    let isRegisterMode = false;
+
+    function navigate(pageId) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        if (btn.getAttribute('data-page') === pageId) {
+          btn.className = 'nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition bg-amber-500 text-black shadow-md';
+        } else {
+          btn.className = 'nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleTheme() {
+      isDark = !isDark;
+      const html = document.getElementById('htmlRoot');
+      const btn = document.getElementById('themeBtn');
+      if (isDark) {
+        html.classList.add('dark');
+        btn.innerText = '☀️ Modo Claro';
+      } else {
+        html.classList.remove('dark');
+        btn.innerText = '🌙 Modo Escuro';
+      }
+    }
+
+    function setAuthMode(register) {
+      isRegisterMode = register;
+      const nameField = document.getElementById('authNameField');
+      const headTitle = document.getElementById('authHeadTitle');
+      const authBtn = document.getElementById('authBtn');
+      const tabLogin = document.getElementById('tabLogin');
+      const tabRegister = document.getElementById('tabRegister');
+
+      if (register) {
+        nameField.classList.remove('hidden');
+        headTitle.innerText = 'Criar Nova Conta';
+        authBtn.innerText = 'Concluir Cadastro';
+        tabRegister.className = 'flex-1 py-2.5 rounded-xl text-xs font-bold transition bg-amber-500 text-black shadow-md';
+        tabLogin.className = 'flex-1 py-2.5 rounded-xl text-xs font-bold transition text-zinc-600 dark:text-zinc-400';
+      } else {
+        nameField.classList.add('hidden');
+        headTitle.innerText = 'Iniciar Sessão';
+        authBtn.innerText = 'Entrar na Conta';
+        tabLogin.className = 'flex-1 py-2.5 rounded-xl text-xs font-bold transition bg-amber-500 text-black shadow-md';
+        tabRegister.className = 'flex-1 py-2.5 rounded-xl text-xs font-bold transition text-zinc-600 dark:text-zinc-400';
+      }
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('authEmail').value;
+      const name = isRegisterMode ? document.getElementById('authName').value : email.split('@')[0];
+
+      document.getElementById('userName').innerText = `👤 ${name}`;
+      document.getElementById('loginNavBtn').classList.add('hidden');
+      document.getElementById('userBadge').classList.remove('hidden');
+      document.getElementById('userBadge').classList.add('flex');
+
+      alert(`Bem-vindo, ${name}! Sessão iniciada.`);
+      if (email === ADMIN_EMAIL) navigate('admin');
+      else navigate('home');
+    }
+
+    function handleLogout() {
+      document.getElementById('loginNavBtn').classList.remove('hidden');
+      document.getElementById('userBadge').classList.add('hidden');
+      document.getElementById('userBadge').classList.remove('flex');
+    }
+
+    function selectPackageAndGo(pkgName) {
+      document.getElementById('qEventType').value = pkgName;
+      navigate('quote');
+    }
+
+    function handleQuoteSubmit(e) {
+      e.preventDefault();
+      const quote = {
+        name: document.getElementById('qName').value,
+        phone: document.getElementById('qPhone').value,
+        email: document.getElementById('qEmail').value,
+        eventType: document.getElementById('qEventType').value,
+        eventDate: document.getElementById('qEventDate').value,
+        location: document.getElementById('qLocation').value,
+        message: document.getElementById('qMessage').value,
+        time: new Date().toLocaleString()
+      };
+      localQuotes.unshift(quote);
+      document.getElementById('quoteForm').classList.add('hidden');
+      document.getElementById('successMsg').classList.remove('hidden');
+      renderAdminQuotes();
+    }
+
+    function resetQuoteForm() {
+      document.getElementById('quoteForm').reset();
+      document.getElementById('quoteForm').classList.remove('hidden');
+      document.getElementById('successMsg').classList.add('hidden');
+    }
+
+    function dialogViaWhatsApp() {
+      const name = document.getElementById('qName').value;
+      const phone = document.getElementById('qPhone').value;
+      const email = document.getElementById('qEmail').value;
+      const eventType = document.getElementById('qEventType').value;
+      const date = document.getElementById('qEventDate').value;
+      const loc = document.getElementById('qLocation').value;
+      const msg = document.getElementById('qMessage').value;
+
+      const text = encodeURIComponent(
+        `🔔 *NOVO PEDIDO DE ORÇAMENTO / COREOGRAFIA*\n\n` +
+        `👤 *Cliente:* ${name}\n` +
+        `📞 *Telefone:* ${phone}\n` +
+        `📧 *Email:* ${email}\n` +
+        `🎉 *Evento:* ${eventType}\n` +
+        `📅 *Data:* ${date}\n` +
+        `📍 *Local:* ${loc}\n` +
+        `💬 *Mensagem:* ${msg || 'Sem notas'}`
+      );
+      window.open(`https://wa.me/${ADMIN_WA}?text=${text}`, '_blank');
+    }
+
+    function dialogViaEmail() {
+      const name = document.getElementById('qName').value;
+      const phone = document.getElementById('qPhone').value;
+      const email = document.getElementById('qEmail').value;
+      const eventType = document.getElementById('qEventType').value;
+      const date = document.getElementById('qEventDate').value;
+      const loc = document.getElementById('qLocation').value;
+      const msg = document.getElementById('qMessage').value;
+
+      const subject = encodeURIComponent(`[Novo Orçamento] Coreografia para ${eventType} - ${name}`);
+      const body = encodeURIComponent(
+        `Olá Calton,\n\nRecebeu uma nova solicitação de diálogo na plataforma Dance Pro:\n\n` +
+        `Cliente: ${name}\n` +
+        `Telefone: ${phone}\n` +
+        `Email: ${email}\n` +
+        `Tipo de Evento: ${eventType}\n` +
+        `Data: ${date}\n` +
+        `Localização: ${loc}\n` +
+        `Notas: ${msg}\n`
+      );
+      window.open(`mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`, '_blank');
+    }
+
+    function handlePartnerSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('partName').value;
+      const phone = document.getElementById('partPhone').value;
+      const email = document.getElementById('partEmail').value;
+      const city = document.getElementById('partCity').value;
+      const styles = document.getElementById('partStyles').value;
+
+      const text = encodeURIComponent(
+        `⭐ *NOVA INSCRIÇÃO DE COREÓGRAFO PARCEIRO*\n\n` +
+        `👤 *Nome:* ${name}\n` +
+        `📞 *Telefone:* ${phone}\n` +
+        `📧 *Email:* ${email}\n` +
+        `📍 *Cidade:* ${city}\n` +
+        `💃 *Estilos:* ${styles}\n\n` +
+        `Gostaria de concluir a ativação e pagar a taxa de adesão (1.500 MZN) e mensalidade (750 MZN).`
+      );
+      window.open(`https://wa.me/${ADMIN_WA}?text=${text}`, '_blank');
+      alert('Inscrição registada! A abrir WhatsApp para confirmação do pagamento.');
+      navigate('partner-dashboard');
+    }
+
+    function handlePartnerAddVideo(e) {
+      e.preventDefault();
+      alert('Obra adicionada com sucesso ao portfólio do coreógrafo!');
+      navigate('portfolio');
+    }
+
+    function openVideoModal(title, url, desc) {
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalDesc').innerText = desc;
+      document.getElementById('modalIframe').src = url;
+      document.getElementById('videoModal').classList.remove('hidden');
+    }
+    function closeVideoModal() {
+      document.getElementById('modalIframe').src = '';
+      document.getElementById('videoModal').classList.add('hidden');
+    }
+
+    function handleAddVideoLocal(e) {
+      e.preventDefault();
+      const title = document.getElementById('vTitle').value;
+      const cat = document.getElementById('vCategory').value;
+      const url = document.getElementById('vUrl').value;
+      const thumb = document.getElementById('vThumb').value || 'https://images.unsplash.com/photo-1547153760-18fc86324498?w=600';
+      const desc = document.getElementById('vDesc').value;
+
+      const grid = document.getElementById('videosGrid');
+      const card = document.createElement('div');
+      card.className = 'bg-white dark:bg-zinc-800 rounded-3xl overflow-hidden shadow-lg border border-zinc-200 dark:border-zinc-700/60 transition cursor-pointer hover:scale-[1.02]';
+      card.onclick = () => openVideoModal(title, url, desc);
+      card.innerHTML = `
+        <div class="relative aspect-video bg-zinc-950">
+          <img src="${thumb}" alt="${title}" class="w-full h-full object-cover opacity-85" />
+          <div class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/10 transition">
+            <div class="w-12 h-12 bg-amber-500 rounded-full flex items-center justify-center text-black font-bold shadow-xl">▶</div>
+          </div>
+        </div>
+        <div class="p-5">
+          <span class="text-[10px] font-extrabold text-amber-500 uppercase tracking-wider">${cat}</span>
+          <h3 class="text-base font-bold mt-1">${title}</h3>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1.5">${desc}</p>
+        </div>
+      `;
+      grid.prepend(card);
+      alert('Vídeo publicado no portfólio!');
+      navigate('portfolio');
+    }
+
+    function renderAdminQuotes() {
+      const container = document.getElementById('adminQuotesList');
+      if (localQuotes.length === 0) {
+        container.innerHTML = '<p class="p-4 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-2xl text-zinc-500">Nenhum pedido novo ainda.</p>';
+        return;
+      }
+      container.innerHTML = localQuotes.map(q => `
+        <div class="p-4 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm">${q.name}</span>
+              <span class="text-xs bg-amber-500/20 text-amber-500 px-2 py-0.5 rounded font-bold">${q.eventType}</span>
+            </div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">📞 ${q.phone} | 📧 ${q.email} | 📍 ${q.location} | 📅 ${q.eventDate}</p>
+            ${q.message ? `<p class="text-xs text-zinc-700 dark:text-zinc-300 mt-1 bg-white dark:bg-zinc-900 p-2 rounded-xl">${q.message}</p>` : ''}
+          </div>
+          <div class="flex gap-2">
+            <a href="https://wa.me/${q.phone.replace(/[^0-9]/g, '')}" target="_blank" class="px-3 py-1.5 bg-emerald-600 text-white rounded-xl text-xs font-bold">WhatsApp</a>
+            <a href="mailto:${q.email}" class="px-3 py-1.5 bg-blue-600 text-white rounded-xl text-xs font-bold">Email</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleBot(open) {
+      const box = document.getElementById('botBox');
+      if (open === undefined) box.classList.toggle('hidden');
+      else if (open) box.classList.remove('hidden');
+      else box.classList.add('hidden');
+    }
+
+    function sendBotMsg(text) {
+      document.getElementById('botInput').value = text;
+      handleBotSubmit(new Event('submit'));
+    }
+
+    function handleBotSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('botInput');
+      const val = input.value.trim();
+      if (!val) return;
+
+      const container = document.getElementById('botMessages');
+      container.innerHTML += `
+        <div class="flex justify-end">
+          <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-tr-none bg-amber-500 text-black font-semibold shadow-sm">
+            ${val}
+          </div>
+        </div>
+      `;
+      input.value = '';
+
+      setTimeout(() => {
+        let reply = "Para avançarmos com o seu pedido personalizado, aceda à página de Orçamento ou fale com o administrador via WhatsApp (+258 878761989).";
+        const lower = val.toLowerCase();
+        if (lower.includes('preço') || lower.includes('preco') || lower.includes('valor')) {
+          reply = "Os nossos pacotes:\n• Noivos & Casamento: a partir de 15.000 MZN\n• Gala & Corporativo: a partir de 25.000 MZN\n• Coreógrafo Parceiro: 1.500 MZN taxa de adesão + 750 MZN/mês.";
+        } else if (lower.includes('parceiro') || lower.includes('coreografo') || lower.includes('coreógrafo') || lower.includes('trabalhar')) {
+          reply = "Pode inscrever-se como coreógrafo parceiro na aba 'Para Coreógrafos'. A taxa inicial é de 1.500 MZN + 750 MZN de mensalidade.";
+        }
+        container.innerHTML += `
+          <div class="flex justify-start">
+            <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-tl-none bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 shadow-sm whitespace-pre-line">
+              ${reply}
+            </div>
+          </div>
+        `;
+        container.scrollTop = container.scrollHeight;
+      }, 500);
+    }
+  </script>
+</body>
+</html>

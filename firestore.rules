@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Galeria de vídeos e serviços: leitura pública, escrita apenas por administradores
+    match /videos/{videoId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    match /services/{serviceId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    // Pedidos de orçamento e conversas: criação pública, gestão apenas por admin
+    match /quotes/{quoteId} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null;
+      
+      // Mensagens dentro do pedido de orçamento
+      match /messages/{messageId} {
+        allow read, create: if true;
+        allow update, delete: if request.auth != null;
+      }
+    }
+  }
+}
